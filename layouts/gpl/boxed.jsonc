@@ -1,0 +1,170 @@
+// fastfetch layout template (boxed). Placeholders are filled by build.sh:
+// Filled in by build.sh: logo type/path (your choice), logo colors, structure color A, accent color B.
+// Derived from a GPL-3.0 config:  https://github.com/LinuxBeginnings/Hyprland-Dots (GPL-3.0).
+// Modified 2026 by Camilo Solis: new layout, palette placeholders, and separators.
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "type": "@LOGO_TYPE@",
+        "source": "@LOGO_SOURCE@",
+        "color": {
+            "1": "@L@",
+            "2": "@B@"
+        },
+        // width/height only apply to images (kitty-direct). Text logos size themselves.
+        "width": 28,
+        "height": 12,
+        "padding": {
+            "top": 1,
+            "right": 3,
+            "left": 2
+        }
+    },
+    "display": {
+        "separator": "",
+        "key": {
+            "width": 18
+        },
+        "percent": {
+            "type": 3,
+            "color": { "green": "@B@", "yellow": "@L@", "red": "@A@" }
+        },
+        "color": {
+            "keys": "white",
+            "output": "@V@"
+        },
+        "brightColor": false
+    },
+    "modules": [
+        "break",
+
+        // ========== Title ==========
+        {
+            "type": "title",
+            "keyWidth": 10,
+            "format": "\u001b[@B@m󰊠\u001b[0m {user-name-colored}{at-symbol-colored}{host-name-colored}",
+            "color": {
+                "user": "@A@",
+                "at": "@B@",
+                "host": "@A@"
+            }
+        },
+
+        // ========== System ==========
+        {
+            "type": "custom",
+            "format": "\u001b[@A@m┌─────────────────────────── \u001b[1;@B@mシステム\u001b[0m\u001b[@A@m ────────────────────────────┐\u001b[0m"
+        },
+        {
+            "type": "os",
+            "key": "  \u001b[@B@m{icon}\u001b[0m  \u001b[1;@B@mOS        \u001b[0m"
+        },
+        {
+            "type": "kernel",
+            "key": "  \u001b[@B@m{icon}\u001b[0m  \u001b[1;@B@mKernel    \u001b[0m"
+        },
+        {
+            "type": "uptime",
+            "key": "  \u001b[@B@m{icon}\u001b[0m  \u001b[1;@B@mUptime    \u001b[0m",
+            "format": "{?days}{days}d {?}{?hours}{hours}h {?}{minutes}m"
+        },
+        {
+            "type": "packages",
+            "key": "  \u001b[@B@m{icon}\u001b[0m  \u001b[1;@B@mPackages  \u001b[0m"
+        },
+        {
+            "type": "disk",
+            "key": "  \u001b[@B@m{icon}\u001b[0m  \u001b[1;@B@mOS Age    \u001b[0m",
+            "folders": "/",
+            "format": "installed {create-time:10}  ({days} days ago)"
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[@A@m└─────────────────────────────────────────────────────────────────┘\u001b[0m"
+        },
+        "break",
+
+        // ========== Hardware ==========
+        {
+            "type": "custom",
+            "format": "\u001b[@A@m┌───────────────────────── \u001b[1;@B@mハードウェア\u001b[0m\u001b[@A@m ──────────────────────────┐\u001b[0m"
+        },
+        {
+            "type": "host",
+            "key": "  \u001b[@B@m{icon}\u001b[0m  \u001b[1;@B@mMachine   \u001b[0m",
+            "format": "{name}"
+        },
+        {
+            "type": "cpu",
+            "key": "  \u001b[@B@m{icon}\u001b[0m  \u001b[1;@B@mCPU       \u001b[0m",
+            "showPeCoreCount": true
+        },
+        {
+            "type": "gpu",
+            "key": "  \u001b[@B@m{icon}\u001b[0m  \u001b[1;@B@mGPU       \u001b[0m"
+        },
+        {
+            "type": "memory",
+            "key": "  \u001b[@B@m{icon}\u001b[0m  \u001b[1;@B@mRAM       \u001b[0m",
+            "percent": {
+                "type": 3,
+                "green": 40,
+                "yellow": 75
+            }
+        },
+        {
+            "type": "disk",
+            "key": "  \u001b[@B@m{icon}\u001b[0m  \u001b[1;@B@mDisk      \u001b[0m",
+            "format": "{size-percentage-bar} {size-used} / {size-total} ({size-percentage})",
+            "percent": {
+                "type": 3
+            },
+            "folders": "/"
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[@A@m└─────────────────────────────────────────────────────────────────┘\u001b[0m"
+        },
+        "break",
+
+        // ========== Desktop ==========
+        {
+            "type": "custom",
+            "format": "\u001b[@A@m┌───────────────────────── \u001b[1;@B@mデスクトップ\u001b[0m\u001b[@A@m ──────────────────────────┐\u001b[0m"
+        },
+        {
+            "type": "wm",
+            "key": "  \u001b[@B@m{icon}\u001b[0m  \u001b[1;@B@mWM        \u001b[0m"
+        },
+        {
+            "type": "display",
+            "key": "  \u001b[@B@m{icon}\u001b[0m  \u001b[1;@B@mDisplay   \u001b[0m",
+            "compactType": "original-with-refresh-rate"
+        },
+        {
+            "type": "shell",
+            "key": "  \u001b[@B@m{icon}\u001b[0m  \u001b[1;@B@mShell     \u001b[0m"
+        },
+        {
+            "type": "terminal",
+            "key": "  \u001b[@B@m{icon}\u001b[0m  \u001b[1;@B@mTerminal  \u001b[0m"
+        },
+        {
+            "type": "editor",
+            "key": "  \u001b[@B@m{icon}\u001b[0m  \u001b[1;@B@mEditor    \u001b[0m"
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[@A@m└─────────────────────────────────────────────────────────────────┘\u001b[0m"
+        },
+        "break",
+
+        // ========== Footer ==========
+        {
+            "type": "colors",
+            "symbol": "circle",
+            "paddingLeft": 3
+        },
+        "break"
+    ]
+}

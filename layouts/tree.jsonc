@@ -1,0 +1,178 @@
+// fastfetch layout template (tree). Placeholders are filled by build.sh:
+// Filled in by build.sh: logo type/path (your choice), logo colors, structure color A, accent color B.
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "type": "@LOGO_TYPE@",
+        "source": "@LOGO_SOURCE@",
+        "color": {
+            "1": "@L@",
+            "2": "@B@"
+        },
+        // width/height only apply to images (kitty-direct). Text logos size themselves.
+        "width": 45,
+        "height": 20,
+        "padding": {
+            "top": 5,
+            "right": 1,
+            "left": 1
+        }
+    },
+    "display": {
+        "separator": "",
+        "percent": {
+            "type": 3,
+            "color": { "green": "@B@", "yellow": "@L@", "red": "@A@" }
+        },
+        "color": {
+            "output": "@V@"
+        }
+    },
+    "modules": [
+        "break",
+        
+        // ========== Title ==========
+        {
+            "type": "title",
+            "keyWidth": 10,
+            "format": "\u001b[@B@m󰊠\u001b[0m {user-name-colored}{at-symbol-colored}{host-name-colored}",
+            "color": {
+                "user": "@A@",
+                "at": "@B@",
+                "host": "@A@"
+            }
+        },
+        "break",
+        
+        // ========== System ==========
+        {
+            "type": "custom",
+            "format": "\u001b[@A@m╭─ \u001b[1;@B@m システム\u001b[0m\u001b[@A@m ─────────────────────────────────────────────────────────────────\u001b[0m"
+        },
+        {
+            "type": "os",
+            "key": "\u001b[@A@m│ ├─\u001b[0m \u001b[@B@m\u001b[0m \u001b[1;@B@mOS        \u001b[0m"
+        },
+        {
+            "type": "kernel",
+            "key": "\u001b[@A@m│ ├─\u001b[0m \u001b[@B@m{icon}\u001b[0m \u001b[1;@B@mKernel    \u001b[0m"
+        },
+        {
+            "type": "packages",
+            "key": "\u001b[@A@m│ ├─\u001b[0m \u001b[@B@m{icon}\u001b[0m \u001b[1;@B@mPackages  \u001b[0m"
+        },
+        {
+            "type": "shell",
+            "key": "\u001b[@A@m│ ├─\u001b[0m \u001b[@B@m{icon}\u001b[0m \u001b[1;@B@mShell     \u001b[0m"
+        },
+        {
+            "type": "terminal",
+            "key": "\u001b[@A@m│ └─\u001b[0m \u001b[@B@m{icon}\u001b[0m \u001b[1;@B@mTerminal  \u001b[0m"
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[@A@m╰──────────────────────────────────────────────────────────────────────────────\u001b[0m"
+        },
+        
+        // ========== Desktop ==========
+        {
+            "type": "custom",
+            "format": "\u001b[@A@m╭─ \u001b[1;@B@m デスクトップ\u001b[0m\u001b[@A@m ─────────────────────────────────────────────────────────────\u001b[0m"
+        },
+        {
+            "type": "de",
+            "key": "\u001b[@A@m│ ├─\u001b[0m \u001b[@B@m\u001b[0m \u001b[1;@B@mDE        \u001b[0m"
+        },
+        {
+            "type": "wm",
+            "key": "\u001b[@A@m│ ├─\u001b[0m \u001b[@B@m{icon}\u001b[0m \u001b[1;@B@mWM        \u001b[0m"
+        },
+        {
+            "type": "theme",
+            "key": "\u001b[@A@m│ ├─\u001b[0m \u001b[@B@m{icon}\u001b[0m \u001b[1;@B@mTheme     \u001b[0m"
+        },
+        {
+            "type": "icons",
+            "key": "\u001b[@A@m│ ├─\u001b[0m \u001b[@B@m{icon}\u001b[0m \u001b[1;@B@mIcons     \u001b[0m"
+        },
+        {
+            "type": "font",
+            "key": "\u001b[@A@m│ ├─\u001b[0m \u001b[@B@m{icon}\u001b[0m \u001b[1;@B@mFont      \u001b[0m",
+            "format": "{1}"
+        },
+        {
+            "type": "display",
+            "key": "\u001b[@A@m│ └─\u001b[0m \u001b[@B@m{icon}\u001b[0m \u001b[1;@B@mDisplay   \u001b[0m"
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[@A@m╰──────────────────────────────────────────────────────────────────────────────\u001b[0m"
+        },
+
+        // ========== Hardware ==========
+        {
+            "type": "custom",
+            "format": "\u001b[@A@m╭─ \u001b[1;@B@m󰌢 ハードウェア\u001b[0m\u001b[@A@m ─────────────────────────────────────────────────────────────\u001b[0m"
+        },
+        {
+            "type": "host",
+            "key": "\u001b[@A@m│ ├─\u001b[0m \u001b[@B@m{icon}\u001b[0m \u001b[1;@B@mHost      \u001b[0m"
+        },
+        {
+            "type": "cpu",
+            "key": "\u001b[@A@m│ ├─\u001b[0m \u001b[@B@m{icon}\u001b[0m \u001b[1;@B@mCPU       \u001b[0m"
+        },
+        {
+            "type": "gpu",
+            "key": "\u001b[@A@m│ ├─\u001b[0m \u001b[@B@m{icon}\u001b[0m \u001b[1;@B@mGPU       \u001b[0m"
+        },
+        {
+            "type": "memory",
+            "key": "\u001b[@A@m│ ├─\u001b[0m \u001b[@B@m{icon}\u001b[0m \u001b[1;@B@mMemory    \u001b[0m",
+            "format": "{percentage-bar} {used} / {total} ({percentage})"
+        },
+        {
+            "type": "swap",
+            "key": "\u001b[@A@m│ ├─\u001b[0m \u001b[@B@m{icon}\u001b[0m \u001b[1;@B@mSwap      \u001b[0m",
+            "format": "{percentage-bar} {used} / {total} ({percentage})"
+        },
+        {
+            "type": "disk",
+            "key": "\u001b[@A@m│ └─\u001b[0m \u001b[@B@m{icon}\u001b[0m \u001b[1;@B@mDisk      \u001b[0m",
+            "folders": "/",
+            "format": "{size-percentage-bar} {size-used} / {size-total} ({size-percentage}) · {filesystem}"
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[@A@m╰──────────────────────────────────────────────────────────────────────────────\u001b[0m"
+        },
+        
+        // ========== Status ==========
+        {
+            "type": "custom",
+            "format": "\u001b[@A@m╭─ \u001b[1;@B@m󰅐 ステータス\u001b[0m\u001b[@A@m ───────────────────────────────────────────────────────────────\u001b[0m"
+        },
+        {
+            "type": "uptime",
+            "key": "\u001b[@A@m│ ├─\u001b[0m \u001b[@B@m{icon}\u001b[0m \u001b[1;@B@mUptime    \u001b[0m",
+            "format": "{?days}{days}d {?}{?hours}{hours}h {?}{?minutes}{minutes}m {?}{?seconds}{seconds}s {?}"
+        },
+        {
+            "type": "datetime",
+            "key": "\u001b[@A@m│ └─\u001b[0m \u001b[@B@m{icon}\u001b[0m \u001b[1;@B@mDate      \u001b[0m",
+            "format": "{year}-{month-pretty}-{day-pretty}  {hour-pretty}:{minute-pretty}:{second-pretty}"
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[@A@m╰──────────────────────────────────────────────────────────────────────────────\u001b[0m"
+        },
+        
+        // ========== Footer ==========
+        {
+            "type": "colors",
+            "symbol": "circle",
+            "paddingLeft": 3
+        },
+        "break"
+    ]
+}
